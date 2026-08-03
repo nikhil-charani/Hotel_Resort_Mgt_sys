@@ -9,8 +9,15 @@ const { isFirebaseEnabled } = require('../config/firebase');
 const fallbackPath = path.join(__dirname, '../users.json');
 
 const initializeDatabase = async () => {
+  const roomService = require('../services/roomService');
+  const reviewService = require('../services/reviewService');
+  const restaurantService = require('../services/restaurantService');
+
   if (isFirebaseEnabled()) {
     console.log('Database Mode: Cloud Firestore Active');
+    await roomService.initializeRooms();
+    await reviewService.initializeReviews();
+    await restaurantService.seedRestaurantMenu();
     return;
   }
 
@@ -29,6 +36,11 @@ const initializeDatabase = async () => {
       throw writeError;
     }
   }
+
+  // Ensure rooms and reviews JSON fallbacks are also initialized and seeded
+  await roomService.initializeRooms();
+  await reviewService.initializeReviews();
+  await restaurantService.seedRestaurantMenu();
 };
 
 module.exports = {

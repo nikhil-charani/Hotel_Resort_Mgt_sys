@@ -1,0 +1,149 @@
+[
+  {
+    "roomId": "room-101",
+    "roomNumber": "101",
+    "roomType": "Standard Room",
+    "price": 150,
+    "capacity": 2,
+    "amenities": [
+      "WiFi",
+      "AC",
+      "TV"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=600"
+    ],
+    "availability": true,
+    "description": "Our Standard Room offers comfort and value, equipped with basic modern amenities. Perfect for business travelers or short-stay couples looking for standard resort hospitality.",
+    "facilities": [
+      "En-suite Shower",
+      "Work Desk",
+      "Electronic Safe",
+      "Complimentary Bottled Water"
+    ]
+  },
+  {
+    "roomId": "room-102",
+    "roomNumber": "102",
+    "roomType": "Standard Room",
+    "price": 150,
+    "capacity": 2,
+    "amenities": [
+      "WiFi",
+      "AC",
+      "TV"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=600"
+    ],
+    "availability": true,
+    "description": "A cozy standard retreat offering modern design, a queen bed, and quick access to the resort amenities. Ideal for a relaxed stay.",
+    "facilities": [
+      "En-suite Shower",
+      "Hair Dryer",
+      "Electronic Safe",
+      "Complimentary Bottled Water"
+    ]
+  },
+  {
+    "roomId": "room-201",
+    "roomNumber": "201",
+    "roomType": "Deluxe Room",
+    "price": 280,
+    "capacity": 3,
+    "amenities": [
+      "WiFi",
+      "AC",
+      "TV",
+      "Breakfast"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&q=80&w=600"
+    ],
+    "availability": true,
+    "description": "A spacious Deluxe Room boasting refined interiors, a private balcony with garden views, and a complimentary buffet breakfast. Perfect for small families.",
+    "facilities": [
+      "Bathtub & Shower",
+      "Balcony",
+      "Mini Bar",
+      "Bathrobes",
+      "Daily Newspaper"
+    ]
+  },
+  {
+    "roomId": "room-202",
+    "roomNumber": "202",
+    "roomType": "Deluxe Room",
+    "price": 280,
+    "capacity": 3,
+    "amenities": [
+      "WiFi",
+      "AC",
+      "TV",
+      "Breakfast"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&q=80&w=600"
+    ],
+    "availability": true,
+    "description": "An elegant Deluxe sanctuary with double beds, garden view veranda, and a complementary gourmet breakfast card. Feel the luxury comfort.",
+    "facilities": [
+      "Bathtub & Shower",
+      "Veranda",
+      "Mini Bar",
+      "Coffee & Tea Maker"
+    ]
+  },
+  {
+    "roomId": "room-301",
+    "roomNumber": "301",
+    "roomType": "Suite Room",
+    "price": 550,
+    "capacity": 4,
+    "amenities": [
+      "WiFi",
+      "AC",
+      "TV",
+      "Breakfast",
+      "Swimming Pool"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&q=80&w=600"
+    ],
+    "availability": true,
+    "description": "The Executive Suite Room includes a separate living area, high-end decor, panoramic windows overlooking the resort lagoon, and direct swimming pool access passes.",
+    "facilities": [
+      "Lagoon View",
+      "Separate Living Room",
+      "Espresso Machine",
+      "Luxury Spa Toiletries",
+      "Walk-in Closet"
+    ]
+  },
+  {
+    "roomId": "room-401",
+    "roomNumber": "401",
+    "roomType": "Luxury Villa",
+    "price": 1200,
+    "capacity": 6,
+    "amenities": [
+      "WiFi",
+      "AC",
+      "TV",
+      "Breakfast",
+      "Swimming Pool"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=600"
+    ],
+    "availability": true,
+    "description": "Indulge in our ultimate Luxury Villa. Featuring a private heated swimming pool, butler service, large terrace overlooking the ocean, and space for a large party or family.",
+    "facilities": [
+      "Private Swimming Pool",
+      "Personal Butler Service",
+      "Ocean View Terrace",
+      "Fully Equipped Kitchenette",
+      "Home Theatre Sound System"
+    ]
+  }
+]

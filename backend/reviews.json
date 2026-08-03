@@ -1,0 +1,26 @@
+[
+  {
+    "reviewId": "rev-1",
+    "customerId": "seed-guest-007",
+    "customerName": "John Doe",
+    "rating": 5,
+    "comment": "An absolute masterpiece of a resort. The penthouse view is worth every penny. Impeccable butler service.",
+    "date": "2026-07-14"
+  },
+  {
+    "reviewId": "rev-2",
+    "customerId": "seed-guest-008",
+    "customerName": "Marcus Brody",
+    "rating": 4,
+    "comment": "Exceptional dining experience at the restaurant. Clean rooms, comfortable beds, though checking in took a few extra minutes.",
+    "date": "2026-07-15"
+  },
+  {
+    "reviewId": "rev-3",
+    "customerId": "seed-guest-007",
+    "customerName": "Sven Lindqvist",
+    "rating": 5,
+    "comment": "Outstanding hospitality. Spa facilities are top-tier. Will definitely return next summer.",
+    "date": "2026-07-16"
+  }
+]

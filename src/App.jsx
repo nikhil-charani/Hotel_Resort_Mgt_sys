@@ -53,6 +53,14 @@ import HousekeepingPortal from './pages/housekeeping/HousekeepingPortal';
 import RestaurantPortal from './pages/restaurant/RestaurantPortal';
 import MaintenancePortal from './pages/maintenance/MaintenancePortal';
 
+// Restaurant Module Pages
+import RestaurantDashboard from './pages/restaurant/RestaurantDashboard';
+import MenuManagement from './pages/restaurant/MenuManagement';
+import RestaurantOrders from './pages/restaurant/RestaurantOrders';
+import CustomerFoodOrdering from './pages/restaurant/CustomerFoodOrdering';
+import FoodOrderConfirmation from './pages/restaurant/FoodOrderConfirmation';
+import CustomerOrders from './pages/restaurant/CustomerOrders';
+
 // Helper component to redirect /dashboard to correct role dashboard
 function DashboardIndexRedirect() {
   const { role } = useAuth();
@@ -63,8 +71,9 @@ function DashboardIndexRedirect() {
 export default function App() {
   return (
     <AuthProvider>
-      <SimulationProvider>
-        <Router>
+      <ToastProvider>
+        <SimulationProvider>
+          <Router>
           <Routes>
             {/* Public Website Routes */}
             <Route element={<PublicLayout />}>
@@ -294,11 +303,61 @@ export default function App() {
               />
             </Route>
 
+            {/* Guest Customer Dashboard Route */}
+            <Route 
+              path="/customer" 
+              element={
+                <ProtectedRoute allowedRoles={['guest']}>
+                  <Outlet />
+                </ProtectedRoute>
+              }
+            >
+              <Route path="dashboard" element={<CustomerDashboard />} />
+              <Route path="search-rooms" element={<SearchRooms />} />
+              <Route path="bookings" element={<MyBookings />} />
+              <Route path="restaurant" element={<CustomerFoodOrdering />} />
+              <Route path="restaurant/confirm" element={<FoodOrderConfirmation />} />
+              <Route path="restaurant/orders" element={<CustomerOrders />} />
+              <Route path="profile" element={<Profile />} />
+              <Route path="reviews" element={<Reviews />} />
+            </Route>
+
+            {/* Manager Portal (Non-intranet Layout) */}
+            <Route 
+              path="/manager" 
+              element={
+                <ProtectedRoute allowedRoles={['manager']}>
+                  <Outlet />
+                </ProtectedRoute>
+              }
+            >
+              <Route path="dashboard" element={<ManagerDashboard />} />
+              <Route path="bookings" element={<BookingManagement />} />
+              <Route path="revenue" element={<RevenueReports />} />
+              <Route path="staff" element={<StaffManagement />} />
+              <Route path="reviews" element={<CustomerFeedback />} />
+            </Route>
+
+            {/* Restaurant Portal (Non-intranet Layout) */}
+            <Route 
+              path="/restaurant" 
+              element={
+                <ProtectedRoute allowedRoles={['restaurant', 'manager', 'admin']}>
+                  <Outlet />
+                </ProtectedRoute>
+              }
+            >
+              <Route path="dashboard" element={<RestaurantDashboard />} />
+              <Route path="menu" element={<MenuManagement />} />
+              <Route path="orders" element={<RestaurantOrders />} />
+            </Route>
+
             {/* Fallback route */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Router>
       </SimulationProvider>
-    </AuthProvider>
-  );
+    </ToastProvider>
+  </AuthProvider>
+);
 }

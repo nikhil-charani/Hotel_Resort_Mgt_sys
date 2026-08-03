@@ -58,7 +58,7 @@ const loginSchema = Joi.object({
   password: Joi.string().required().messages({
     'string.empty': 'Password is required'
   }),
-  requestedRole: Joi.string().valid(...ALL_ROLES).required().messages({
+  requestedRole: Joi.string().valid(...ALL_ROLES, 'employee').required().messages({
     'any.only': 'Invalid access portal selected',
     'any.required': 'Portal role is required'
   })
@@ -110,7 +110,9 @@ const updateProfileSchema = Joi.object({
   }),
   phone: Joi.string().trim().min(5).max(20).required().messages({
     'string.empty': 'Phone number is required'
-  })
+  }),
+  address: Joi.string().trim().allow('').max(150).optional(),
+  avatar: Joi.string().trim().allow('').optional()
 });
 
 module.exports = {

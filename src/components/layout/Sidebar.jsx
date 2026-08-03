@@ -1,24 +1,30 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, User, CalendarPlus, History, CreditCard, Star,
   Users, BedDouble, CalendarDays, Contact, BarChart3, Settings,
   ClipboardList, CheckCircle2, LogOut, DollarSign, Utensils, 
   MenuSquare, ShoppingBag, Hammer, Wrench, ShieldAlert, Award
 } from 'lucide-react';
+import useAuth from '../../hooks/useAuth';
 
 export default function Sidebar({ role, isOpen, toggleSidebar }) {
   const location = useLocation();
 
-  // Navigation schema for each role
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const logoutItem = { name: 'Logout', path: '#logout', icon: LogOut };
+
   const navigationMap = {
     guest: [
-      { name: 'Dashboard', path: '/dashboard/guest', icon: LayoutDashboard },
-      { name: 'Profile', path: '/dashboard/profile', icon: User },
-      { name: 'Book a Room', path: '/dashboard/guest/book', icon: CalendarPlus },
-      { name: 'Booking History', path: '/dashboard/guest/bookings', icon: History },
-      { name: 'Payment History', path: '/dashboard/guest/payments', icon: CreditCard },
-      { name: 'Reviews & Feedback', path: '/dashboard/guest/reviews', icon: Star }
+      { name: 'Dashboard', path: '/customer/dashboard', icon: LayoutDashboard },
+      { name: 'Search Rooms', path: '/customer/search-rooms', icon: CalendarPlus },
+      { name: 'My Bookings', path: '/customer/bookings', icon: History },
+      { name: 'Restaurant', path: '/customer/restaurant', icon: Utensils },
+      { name: 'My Food Orders', path: '/customer/restaurant/orders', icon: ShoppingBag },
+      { name: 'Profile', path: '/customer/profile', icon: User },
+      { name: 'Reviews', path: '/customer/reviews', icon: Star },
+      logoutItem
     ],
     admin: [
       { name: 'Dashboard', path: '/dashboard/admin', icon: LayoutDashboard },
@@ -30,10 +36,18 @@ export default function Sidebar({ role, isOpen, toggleSidebar }) {
       { name: 'Settings', path: '/dashboard/admin/settings', icon: Settings }
     ],
     manager: [
-      { name: 'Dashboard', path: '/dashboard/manager', icon: LayoutDashboard },
-      { name: 'Staff Management', path: '/dashboard/manager/staff', icon: Users },
-      { name: 'Reservation Log', path: '/dashboard/manager/reservations', icon: ClipboardList },
-      { name: 'Analytical Reports', path: '/dashboard/manager/reports', icon: BarChart3 }
+      { name: 'Dashboard', path: '/manager/dashboard', icon: LayoutDashboard },
+      { name: 'Bookings', path: '/manager/bookings', icon: CalendarDays },
+      { name: 'Revenue Reports', path: '/manager/revenue', icon: BarChart3 },
+      { name: 'Staff Management', path: '/manager/staff', icon: Users },
+      { name: 'Customer Feedback', path: '/manager/reviews', icon: Star },
+      logoutItem
+    ],
+    restaurant: [
+      { name: 'Dashboard', path: '/restaurant/dashboard', icon: LayoutDashboard },
+      { name: 'Menu Management', path: '/restaurant/menu', icon: MenuSquare },
+      { name: 'Order Queues', path: '/restaurant/orders', icon: ClipboardList },
+      logoutItem
     ],
     receptionist: [
       { name: 'Dashboard', path: '/dashboard/receptionist', icon: LayoutDashboard },
@@ -47,12 +61,6 @@ export default function Sidebar({ role, isOpen, toggleSidebar }) {
       { name: 'Assigned Rooms', path: '/dashboard/housekeeping/rooms', icon: ClipboardList },
       { name: 'Cleaning Status', path: '/dashboard/housekeeping/status', icon: BedDouble },
       { name: 'Laundry Control', path: '/dashboard/housekeeping/laundry', icon: ShoppingBag }
-    ],
-    restaurant: [
-      { name: 'Dashboard', path: '/dashboard/restaurant', icon: LayoutDashboard },
-      { name: 'Digital Menu', path: '/dashboard/restaurant/menu', icon: MenuSquare },
-      { name: 'Order Tickets', path: '/dashboard/restaurant/orders', icon: Utensils },
-      { name: 'Dining Billing', path: '/dashboard/restaurant/billing', icon: DollarSign }
     ],
     maintenance: [
       { name: 'Dashboard', path: '/dashboard/maintenance', icon: LayoutDashboard },
@@ -85,18 +93,25 @@ export default function Sidebar({ role, isOpen, toggleSidebar }) {
               <Link
                 key={item.name}
                 to={item.path}
-                onClick={() => {
+                onClick={(e) => {
+                  if (item.path === '#logout') {
+                    e.preventDefault();
+                    logout();
+                    navigate('/login');
+                  }
                   if (window.innerWidth < 768) {
                     toggleSidebar();
                   }
                 }}
                 className={`flex items-center space-x-3 px-3 py-3 rounded-xl text-sm font-medium tracking-wide transition-all duration-300 ${
-                  isActive
+                  item.path === '#logout'
+                    ? 'text-red-400 hover:bg-red-500/10'
+                    : isActive
                     ? 'bg-gradient-to-r from-gold-500/20 to-gold-500/5 text-gold-400 font-semibold border-l-2 border-gold-500'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
                 }`}
               >
-                <Icon className={`h-5 w-5 ${isActive ? 'text-gold-400' : 'text-slate-400'}`} />
+                <Icon className={`h-5 w-5 ${item.path === '#logout' ? 'text-red-400' : isActive ? 'text-gold-400' : 'text-slate-400'}`} />
                 <span>{item.name}</span>
               </Link>
             );

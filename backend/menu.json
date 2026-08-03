@@ -1,0 +1,129 @@
+[
+  {
+    "itemId": "menu-001",
+    "itemName": "Classic Eggs Benedict",
+    "category": "Breakfast",
+    "description": "Poached free-range eggs on toasted brioche with smoked Canadian bacon and rich hollandaise sauce.",
+    "price": 18,
+    "image": "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&q=80&w=600",
+    "availability": true,
+    "ingredients": [
+      "Eggs",
+      "Brioche",
+      "Bacon",
+      "Butter",
+      "Lemon"
+    ]
+  },
+  {
+    "itemId": "menu-002",
+    "itemName": "Avocado Sourdough Toast",
+    "category": "Breakfast",
+    "description": "Smashed Hass avocados on artisanal sourdough, heirloom cherry tomatoes, crumbled feta, and microgreens.",
+    "price": 16,
+    "image": "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&q=80&w=600",
+    "availability": true,
+    "ingredients": [
+      "Avocado",
+      "Sourdough",
+      "Tomatoes",
+      "Feta Cheese",
+      "Microgreens"
+    ]
+  },
+  {
+    "itemId": "menu-003",
+    "itemName": "Crispy Truffle Calamari",
+    "category": "Starters",
+    "description": "Golden fried baby squid seasoned with white truffle oil, sea salt, served with garlic saffron aioli dip.",
+    "price": 22,
+    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=80&w=600",
+    "availability": true,
+    "ingredients": [
+      "Calamari",
+      "Truffle Oil",
+      "Garlic",
+      "Saffron",
+      "Lemon"
+    ]
+  },
+  {
+    "itemId": "menu-004",
+    "itemName": "Artisanal Cheese Platter",
+    "category": "Starters",
+    "description": "Curated selection of local cheeses, gourmet cured meats, wild honeycomb, fresh figs, and crisp crackers.",
+    "price": 26,
+    "image": "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&q=80&w=600",
+    "availability": true,
+    "ingredients": [
+      "Brie",
+      "Prosciutto",
+      "Honeycomb",
+      "Figs",
+      "Crackers"
+    ]
+  },
+  {
+    "itemId": "menu-005",
+    "itemName": "Pan-Seared Wagyu Ribeye",
+    "category": "Main Course",
+    "description": "Prime Wagyu ribeye steak cooked to medium-rare, truffled potato purée, glazed asparagus, and red wine jus.",
+    "price": 65,
+    "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600",
+    "availability": true,
+    "ingredients": [
+      "Wagyu Beef",
+      "Potato",
+      "Truffles",
+      "Asparagus",
+      "Red Wine"
+    ]
+  },
+  {
+    "itemId": "menu-006",
+    "itemName": "Wild Mushroom Risotto",
+    "category": "Main Course",
+    "description": "Creamy Arborio rice slowly simmered with porcini and chanterelle mushrooms, aged Parmigiano-Reggiano, and herb oils.",
+    "price": 32,
+    "image": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&q=80&w=600",
+    "availability": true,
+    "ingredients": [
+      "Arborio Rice",
+      "Porcini Mushrooms",
+      "Parmesan Cheese",
+      "Herbs"
+    ]
+  },
+  {
+    "itemId": "menu-007",
+    "itemName": "Warm Chocolate Lava Cake",
+    "category": "Desserts",
+    "description": "Warm Valrhona chocolate cake with liquid chocolate center, served with Tahitian vanilla bean ice cream.",
+    "price": 15,
+    "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&q=80&w=600",
+    "availability": true,
+    "ingredients": [
+      "Valrhona Chocolate",
+      "Sugar",
+      "Butter",
+      "Flour",
+      "Vanilla Ice Cream"
+    ]
+  },
+  {
+    "itemId": "menu-008",
+    "itemName": "Rose & Cardamom Iced Latte",
+    "category": "Beverages",
+    "description": "Our signature cold-brewed espresso infused with organic rose water syrup and freshly ground cardamom.",
+    "price": 9,
+    "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=600",
+    "availability": true,
+    "ingredients": [
+      "Espresso",
+      "Milk",
+      "Rose Syrup",
+      "Cardamom",
+      "Ice"
+    ]
+  }
+]

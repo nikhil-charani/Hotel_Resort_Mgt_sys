@@ -41,10 +41,18 @@ const authRateLimiter = rateLimit({
 
 // Import route definitions
 const authRoutes = require('./routes/authRoutes');
+const roomRoutes = require('./routes/roomRoutes');
+const bookingRoutes = require('./routes/bookingRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 // Map Authentication Routes with rate limiter
 app.use('/api/auth', authRateLimiter, authRoutes);
+app.use('/api/rooms', roomRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.use('/api/reviews', reviewRoutes);
+app.use('/api/manager', require('./routes/managerRoutes'));
+app.use('/api/restaurant', require('./routes/restaurantRoutes'));
 
 // Health check endpoint
 app.get('/health', (req, res) => {

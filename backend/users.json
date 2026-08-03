@@ -97,5 +97,93 @@
     "isActive": true,
     "createdAt": "2026-08-03T07:48:17.846Z",
     "updatedAt": "2026-08-03T07:48:17.846Z"
+  },
+  {
+    "uid": "9b249604-4a05-40b7-bd23-8579853181e3",
+    "fullName": "Test Suite Guest",
+    "email": "test_guest_1785753725606@example.com",
+    "phone": "1234567890",
+    "passwordHash": "$2a$10$UoyJlpVNHfePnjtkM1Byn.HeGmyJa62NvRRKbvp/U9a8.FcRTqgW.",
+    "role": "guest",
+    "isActive": true,
+    "createdAt": "2026-08-03T10:42:05.785Z",
+    "updatedAt": "2026-08-03T10:42:05.785Z"
+  },
+  {
+    "uid": "642d61fa-1f5d-416b-b251-654fff7a8438",
+    "fullName": "Test Suite Guest",
+    "email": "test_guest_1785753747660@example.com",
+    "phone": "1234567890",
+    "passwordHash": "$2a$10$f8SxKN61kGigQpSeGDNU2O1kzD3xBJXVJTXqCnbniQb4OIs1y1Bz.",
+    "role": "guest",
+    "isActive": true,
+    "createdAt": "2026-08-03T10:42:27.778Z",
+    "updatedAt": "2026-08-03T10:42:27.778Z"
+  },
+  {
+    "uid": "db034352-aece-4eae-9ac3-22fc30998f2d",
+    "fullName": "Test Suite Guest",
+    "email": "test_guest_1785753763326@example.com",
+    "phone": "1234567890",
+    "passwordHash": "$2a$10$eoV5iDKqFHxuU0D.HsSBwuSv5YQziJJhsHZcNA29yiaVoaIULMFk2",
+    "role": "guest",
+    "isActive": true,
+    "createdAt": "2026-08-03T10:42:43.458Z",
+    "updatedAt": "2026-08-03T10:42:43.458Z"
+  },
+  {
+    "uid": "adcec4cf-bb7f-4d5c-a4bb-d34faca49efd",
+    "fullName": "Test Suite Guest",
+    "email": "test_guest_1785753872691@example.com",
+    "phone": "1234567890",
+    "passwordHash": "$2a$10$1.fGOI2R.qNIVPOIaRmXR.EyCZuGvoJW90dGgizbPsJ8dodb9SCSq",
+    "role": "guest",
+    "isActive": true,
+    "createdAt": "2026-08-03T10:44:32.922Z",
+    "updatedAt": "2026-08-03T10:44:32.922Z"
+  },
+  {
+    "uid": "4be3ebd5-558e-411b-9fe5-72a5f5e4ecf3",
+    "fullName": "Test Suite Guest",
+    "email": "test_guest_1785753933706@example.com",
+    "phone": "1234567890",
+    "passwordHash": "$2a$10$yz91fD6OvVOW7.8gPg0TSe6sWdVq0vUwoLo7wtNbnpO5pF2oTw0Ai",
+    "role": "guest",
+    "isActive": true,
+    "createdAt": "2026-08-03T10:45:33.890Z",
+    "updatedAt": "2026-08-03T10:45:33.890Z"
+  },
+  {
+    "uid": "5005266f-c486-45b4-869e-60c562a3a078",
+    "fullName": "Test Suite Guest",
+    "email": "test_guest_1785754007906@example.com",
+    "phone": "1234567890",
+    "passwordHash": "$2a$10$IGhlKCMJ9HMmtGeR0s81QOUljrPtdZIDzxN32uCIUu0QF8cuXyGD.",
+    "role": "guest",
+    "isActive": true,
+    "createdAt": "2026-08-03T10:46:48.078Z",
+    "updatedAt": "2026-08-03T10:46:48.078Z"
+  },
+  {
+    "uid": "f1d10d12-c3e3-4d06-aa81-5f169cbf667d",
+    "fullName": "Test Suite Guest",
+    "email": "test_guest_1785754072441@example.com",
+    "phone": "1234567890",
+    "passwordHash": "$2a$10$sV8wcB9vZHkDYK2JtyVKNugH3O5KVa23kAsho.RGG2cjJesL7fVVq",
+    "role": "guest",
+    "isActive": true,
+    "createdAt": "2026-08-03T10:47:52.659Z",
+    "updatedAt": "2026-08-03T10:47:52.659Z"
+  },
+  {
+    "uid": "c30943de-a8d7-4c2b-97d5-e794e8618b52",
+    "fullName": "Test Suite Guest",
+    "email": "test_guest_1785755115170@example.com",
+    "phone": "1234567890",
+    "passwordHash": "$2a$10$fgVTPFXplGCmJnZMTUXziOSoiO.QpVj0042G.t19HTPAz8Bf2eK3O",
+    "role": "guest",
+    "isActive": true,
+    "createdAt": "2026-08-03T11:05:15.955Z",
+    "updatedAt": "2026-08-03T11:05:15.955Z"
   }
 ]

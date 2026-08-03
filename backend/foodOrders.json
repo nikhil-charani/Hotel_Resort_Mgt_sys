@@ -1,0 +1,92 @@
+[
+  {
+    "orderId": "order-1785753874725",
+    "customerId": "adcec4cf-bb7f-4d5c-a4bb-d34faca49efd",
+    "roomNumber": "305",
+    "items": [
+      {
+        "itemId": "menu-001",
+        "itemName": "Classic Eggs Benedict",
+        "price": 18,
+        "quantity": 1
+      }
+    ],
+    "quantity": 1,
+    "totalAmount": 18,
+    "orderStatus": "Pending",
+    "paymentStatus": "Pending",
+    "createdAt": "2026-08-03T10:44:34.725Z"
+  },
+  {
+    "orderId": "order-1785753935675",
+    "customerId": "4be3ebd5-558e-411b-9fe5-72a5f5e4ecf3",
+    "roomNumber": "305",
+    "items": [
+      {
+        "itemId": "menu-001",
+        "itemName": "Classic Eggs Benedict",
+        "price": 18,
+        "quantity": 1
+      }
+    ],
+    "quantity": 1,
+    "totalAmount": 18,
+    "orderStatus": "Pending",
+    "paymentStatus": "Pending",
+    "createdAt": "2026-08-03T10:45:35.675Z"
+  },
+  {
+    "orderId": "order-1785754009957",
+    "customerId": "5005266f-c486-45b4-869e-60c562a3a078",
+    "roomNumber": "305",
+    "items": [
+      {
+        "itemId": "menu-001",
+        "itemName": "Classic Eggs Benedict",
+        "price": 18,
+        "quantity": 1
+      }
+    ],
+    "quantity": 1,
+    "totalAmount": 18,
+    "orderStatus": "Pending",
+    "paymentStatus": "Pending",
+    "createdAt": "2026-08-03T10:46:49.957Z"
+  },
+  {
+    "orderId": "order-1785754074432",
+    "customerId": "f1d10d12-c3e3-4d06-aa81-5f169cbf667d",
+    "roomNumber": "305",
+    "items": [
+      {
+        "itemId": "menu-001",
+        "itemName": "Classic Eggs Benedict",
+        "price": 18,
+        "quantity": 1
+      }
+    ],
+    "quantity": 1,
+    "totalAmount": 18,
+    "orderStatus": "Preparing",
+    "paymentStatus": "Pending",
+    "createdAt": "2026-08-03T10:47:54.432Z"
+  },
+  {
+    "orderId": "order-1785755117837",
+    "customerId": "c30943de-a8d7-4c2b-97d5-e794e8618b52",
+    "roomNumber": "305",
+    "items": [
+      {
+        "itemId": "menu-001",
+        "itemName": "Classic Eggs Benedict",
+        "price": 18,
+        "quantity": 1
+      }
+    ],
+    "quantity": 1,
+    "totalAmount": 18,
+    "orderStatus": "Preparing",
+    "paymentStatus": "Pending",
+    "createdAt": "2026-08-03T11:05:17.837Z"
+  }
+]

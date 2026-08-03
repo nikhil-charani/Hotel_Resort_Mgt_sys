@@ -1,0 +1,12 @@
+/**
+ * Room routes.
+ * Maps endpoints to roomController handlers.
+ */
+const express = require('express');
+const router = express.Router();
+const roomController = require('../controllers/roomController');
+
+router.get('/', roomController.getRooms);
+router.get('/:id', roomController.getRoomDetails);
+
+module.exports = router;

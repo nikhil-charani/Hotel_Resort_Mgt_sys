@@ -16,7 +16,7 @@ const isPortalAuthorized = (dbRole, requestedPortal) => {
   if (requestedPortal === ROLES.ADMIN) return dbRole === ROLES.ADMIN;
   if (requestedPortal === ROLES.MANAGER) return dbRole === ROLES.MANAGER;
   if (requestedPortal === ROLES.GUEST) return dbRole === ROLES.GUEST;
-  if (requestedPortal === ROLES.EMPLOYEE) {
+  if (requestedPortal === 'employee') {
     return STAFF_ROLES.includes(dbRole);
   }
   return false;
@@ -62,6 +62,8 @@ const register = async (req, res, next) => {
         fullName: newUser.fullName,
         email: newUser.email,
         phone: newUser.phone,
+        address: newUser.address || '',
+        avatar: newUser.avatar || '',
         role: newUser.role
       },
       accessToken,
@@ -118,6 +120,8 @@ const login = async (req, res, next) => {
         fullName: user.fullName,
         email: user.email,
         phone: user.phone,
+        address: user.address || '',
+        avatar: user.avatar || '',
         role: user.role
       },
       accessToken,
@@ -196,6 +200,8 @@ const getMe = async (req, res, next) => {
         fullName: user.fullName,
         email: user.email,
         phone: user.phone,
+        address: user.address || '',
+        avatar: user.avatar || '',
         role: user.role
       }
     });
@@ -292,11 +298,11 @@ const resetPassword = async (req, res, next) => {
  * Edit profile details.
  */
 const updateProfile = async (req, res, next) => {
-  const { fullName, phone } = req.body;
+  const { fullName, phone, address, avatar } = req.body;
   const uid = req.user.uid;
 
   try {
-    const updatedUser = await dbService.updateUser(uid, { fullName, phone });
+    const updatedUser = await dbService.updateUser(uid, { fullName, phone, address, avatar });
     if (!updatedUser) {
       return sendError(res, 'User profile not found.', 404);
     }
@@ -307,6 +313,8 @@ const updateProfile = async (req, res, next) => {
         fullName: updatedUser.fullName,
         email: updatedUser.email,
         phone: updatedUser.phone,
+        address: updatedUser.address || '',
+        avatar: updatedUser.avatar || '',
         role: updatedUser.role
       }
     });

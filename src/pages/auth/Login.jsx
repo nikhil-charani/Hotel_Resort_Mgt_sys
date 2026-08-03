@@ -2,11 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useParams, Navigate } from 'react-router-dom';
 import { ShieldCheck, Mail, Lock, LogIn, Loader2 } from 'lucide-react';
 import useAuth from '../../hooks/useAuth';
+import { useToast } from '../../context/ToastContext';
 
 export default function Login() {
   const { role } = useParams();
   const navigate = useNavigate();
   const { login, isAuthenticated, user, loading: authLoading } = useAuth();
+  const { addToast } = useToast();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -33,6 +35,7 @@ export default function Login() {
 
     try {
       const loggedUser = await login(email, password, role);
+      addToast(`Welcome back, ${loggedUser.fullName || 'User'}!`, 'success');
       navigate(`/dashboard/${loggedUser.role}`);
     } catch (err) {
       setErrorMsg(err.message || 'Login failed. Please check your credentials.');
@@ -62,6 +65,7 @@ export default function Login() {
     try {
       // Seed script populates accounts with 'Password123!'
       const loggedUser = await login(demoEmail, 'Password123!', role);
+      addToast(`Logged in as ${loggedUser.fullName} (Demo).`, 'success');
       navigate(`/dashboard/${loggedUser.role}`);
     } catch (err) {
       setErrorMsg(err.message || 'Demo access failed.');

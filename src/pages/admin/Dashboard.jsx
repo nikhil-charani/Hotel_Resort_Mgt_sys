@@ -1,6 +1,7 @@
 import React from 'react';
 import { BedDouble, Users, CreditCard, Wrench, BarChart2 } from 'lucide-react';
 import { useSimulation } from '../../context/SimulationContext';
+import AnalyticsChart from '../../components/manager/AnalyticsChart';
 
 export default function AdminDashboard() {
   const { rooms, bookings, serviceRequests, employees } = useSimulation();
@@ -10,6 +11,22 @@ export default function AdminDashboard() {
   const occupancyRate = Math.round((occupiedCount / rooms.length) * 100);
   const activeRequests = serviceRequests.filter(s => s.status !== 'Completed').length;
   const totalRevenue = bookings.reduce((sum, b) => sum + b.totalAmount, 0);
+
+  const revenueData = [
+    { name: 'Feb', value: 12000 },
+    { name: 'Mar', value: 15000 },
+    { name: 'Apr', value: 18000 },
+    { name: 'May', value: 25000 },
+    { name: 'Jun', value: 32000 },
+    { name: 'Jul', value: totalRevenue }
+  ];
+
+  const roomStatusData = [
+    { name: 'Available', value: rooms.filter(r => r.status === 'Available').length },
+    { name: 'Occupied', value: rooms.filter(r => r.status === 'Occupied').length },
+    { name: 'Dirty', value: rooms.filter(r => r.status === 'Dirty').length },
+    { name: 'Maintenance', value: rooms.filter(r => r.status === 'Maintenance').length }
+  ];
 
   return (
     <div className="space-y-8 animate-fade-in">
@@ -52,68 +69,23 @@ export default function AdminDashboard() {
 
       {/* Analytics Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Revenue SVG Chart */}
-        <div className="glass-panel p-6 rounded-2xl border border-white/10 lg:col-span-2 space-y-6">
-          <div className="flex justify-between items-center border-b border-white/10 pb-4">
-            <h3 className="text-base font-serif text-white flex items-center gap-2">
-              <BarChart2 className="h-4.5 w-4.5 text-gold-500" />
-              <span>Revenue Trend (Simulated)</span>
-            </h3>
-            <span className="text-[10px] text-slate-500">Last 6 Months</span>
-          </div>
-
-          <div className="h-64 flex items-end justify-between px-2 pt-6">
-            {[
-              { month: 'Feb', rev: 12000, height: '40%' },
-              { month: 'Mar', rev: 15000, height: '50%' },
-              { month: 'Apr', rev: 18000, height: '60%' },
-              { month: 'May', rev: 25000, height: '80%' },
-              { month: 'Jun', rev: 32000, height: '95%' },
-              { month: 'Jul', rev: totalRevenue, height: '75%' }
-            ].map((d, i) => (
-              <div key={i} className="flex flex-col items-center gap-2 w-12 group">
-                <span className="text-[9px] text-gold-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity">
-                  ${d.rev}
-                </span>
-                <div 
-                  style={{ height: d.height }} 
-                  className="w-8 rounded-t bg-gradient-to-t from-gold-500/20 to-gold-500 border border-gold-500/30 transition-all group-hover:scale-105"
-                ></div>
-                <span className="text-[10px] text-slate-500">{d.month}</span>
-              </div>
-            ))}
-          </div>
+        <div className="lg:col-span-2">
+          <AnalyticsChart
+            title="Revenue Overview (Trend Line)"
+            type="line"
+            data={revenueData}
+            xKey="name"
+            yKey="value"
+          />
         </div>
-
-        {/* Room Status Breakdown (Pie simulation) */}
-        <div className="glass-panel p-6 rounded-2xl border border-white/10 space-y-6">
-          <div className="border-b border-white/10 pb-4">
-            <h3 className="text-base font-serif text-white">Suite Status Metrics</h3>
-          </div>
-          <div className="space-y-4 pt-2">
-            {[
-              { label: 'Available', count: rooms.filter(r => r.status === 'Available').length, color: 'bg-emerald-500' },
-              { label: 'Occupied', count: rooms.filter(r => r.status === 'Occupied').length, color: 'bg-rose-500' },
-              { label: 'Dirty', count: rooms.filter(r => r.status === 'Dirty').length, color: 'bg-amber-500' },
-              { label: 'Maintenance', count: rooms.filter(r => r.status === 'Maintenance').length, color: 'bg-slate-500' }
-            ].map((item, idx) => {
-              const pct = Math.round((item.count / rooms.length) * 100);
-              return (
-                <div key={idx} className="space-y-1.5 text-xs">
-                  <div className="flex justify-between text-slate-300">
-                    <span className="flex items-center gap-2">
-                      <span className={`h-2.5 w-2.5 rounded-full ${item.color}`}></span>
-                      {item.label}
-                    </span>
-                    <span className="font-semibold">{item.count} ({pct}%)</span>
-                  </div>
-                  <div className="w-full h-1.5 bg-navy-800 rounded-full overflow-hidden">
-                    <div style={{ width: `${pct}%` }} className={`h-full ${item.color}`}></div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        <div>
+          <AnalyticsChart
+            title="Room Availability (Suite Status)"
+            type="pie"
+            data={roomStatusData}
+            xKey="name"
+            yKey="value"
+          />
         </div>
       </div>
     </div>

@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, User, Phone, CheckCircle2, Loader2 } from 'lucide-react';
 import useAuth from '../../hooks/useAuth';
+import { useToast } from '../../context/ToastContext';
 
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
+  const { addToast } = useToast();
 
   const [form, setForm] = useState({
     fullName: '',
@@ -54,11 +56,13 @@ export default function Register() {
         form.confirmPassword
       );
       setRegistered(true);
+      addToast('Registration complete! Welcome to Grand Sierra Resort.', 'success');
       setTimeout(() => {
         navigate('/dashboard/guest');
       }, 2000);
     } catch (err) {
       setErrorMsg(err.message || 'Registration failed. Please try again.');
+      addToast(err.message || 'Registration failed. Please try again.', 'error');
     } finally {
       setLoading(false);
     }
