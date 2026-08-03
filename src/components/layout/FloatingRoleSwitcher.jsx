@@ -3,15 +3,37 @@ import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, ChevronUp, ChevronDown, User, HeartHandshake } from 'lucide-react';
 import { useSimulation } from '../../context/SimulationContext';
 
+import useAuth from '../../hooks/useAuth';
+
 export default function FloatingRoleSwitcher() {
-  const { currentUser, loginAs, mockUsers } = useSimulation();
+  const { user, login } = useAuth();
+  const { mockUsers } = useSimulation();
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
 
-  const handleRoleSwitch = (role) => {
-    loginAs(role);
-    setIsOpen(false);
-    navigate(`/dashboard/${role}`);
+  const currentUser = user;
+
+  const handleRoleSwitch = async (roleKey) => {
+    const portalMap = {
+      admin: { portal: 'admin', email: 'admin@grandsierraresort.com' },
+      manager: { portal: 'manager', email: 'manager@grandsierraresort.com' },
+      receptionist: { portal: 'employee', email: 'receptionist@grandsierraresort.com' },
+      housekeeping: { portal: 'employee', email: 'housekeeping@grandsierraresort.com' },
+      restaurant: { portal: 'employee', email: 'chef@grandsierraresort.com' },
+      maintenance: { portal: 'employee', email: 'engineering@grandsierraresort.com' },
+      customer: { portal: 'guest', email: 'john@example.com' }
+    };
+
+    const target = portalMap[roleKey];
+    if (target) {
+      try {
+        const loggedUser = await login(target.email, 'Password123!', target.portal);
+        setIsOpen(false);
+        navigate(`/dashboard/${loggedUser.role}`);
+      } catch (err) {
+        console.error('Demo switcher login failed:', err.message);
+      }
+    }
   };
 
   return (

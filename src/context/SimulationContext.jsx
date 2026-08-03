@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import useAuth from '../hooks/useAuth';
 
 const SimulationContext = createContext();
 
@@ -11,13 +12,20 @@ export const useSimulation = () => {
 };
 
 export const SimulationProvider = ({ children }) => {
-  // Current active user simulation
-  const [currentUser, setCurrentUser] = useState({
-    name: 'John Doe',
-    email: 'john@example.com',
-    role: 'customer',
-    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=120'
-  });
+  const { user, logout: apiLogout } = useAuth();
+
+  const currentUser = user ? {
+    name: user.fullName,
+    email: user.email,
+    role: user.role,
+    avatar: user.role === 'admin' 
+      ? 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=120' 
+      : user.role === 'manager'
+      ? 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=120'
+      : user.role === 'receptionist'
+      ? 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=120'
+      : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=120'
+  } : null;
 
   // Notifications state
   const [notifications, setNotifications] = useState([
@@ -121,15 +129,11 @@ export const SimulationProvider = ({ children }) => {
 
   // Helper Actions
   const loginAs = (role) => {
-    const user = mockUsers.find(u => u.role === role);
-    if (user) {
-      setCurrentUser(user);
-      addNotification('Logged In', `Successfully logged in as ${user.name} (${role.toUpperCase()})`, 'success');
-    }
+    // Demo switcher now logs in via real API backend, no-op.
   };
 
   const logout = () => {
-    setCurrentUser(null);
+    apiLogout();
   };
 
   const addNotification = (title, message, type = 'info') => {

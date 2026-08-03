@@ -12,13 +12,13 @@ export default function Sidebar({ role, isOpen, toggleSidebar }) {
 
   // Navigation schema for each role
   const navigationMap = {
-    customer: [
-      { name: 'Dashboard', path: '/dashboard/customer', icon: LayoutDashboard },
-      { name: 'Profile', path: '/dashboard/customer/profile', icon: User },
-      { name: 'Book a Room', path: '/dashboard/customer/book', icon: CalendarPlus },
-      { name: 'Booking History', path: '/dashboard/customer/bookings', icon: History },
-      { name: 'Payment History', path: '/dashboard/customer/payments', icon: CreditCard },
-      { name: 'Reviews & Feedback', path: '/dashboard/customer/reviews', icon: Star }
+    guest: [
+      { name: 'Dashboard', path: '/dashboard/guest', icon: LayoutDashboard },
+      { name: 'Profile', path: '/dashboard/profile', icon: User },
+      { name: 'Book a Room', path: '/dashboard/guest/book', icon: CalendarPlus },
+      { name: 'Booking History', path: '/dashboard/guest/bookings', icon: History },
+      { name: 'Payment History', path: '/dashboard/guest/payments', icon: CreditCard },
+      { name: 'Reviews & Feedback', path: '/dashboard/guest/reviews', icon: Star }
     ],
     admin: [
       { name: 'Dashboard', path: '/dashboard/admin', icon: LayoutDashboard },

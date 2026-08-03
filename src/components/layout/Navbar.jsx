@@ -3,15 +3,20 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X, Bell, User, LogOut, ChevronDown, Key } from 'lucide-react';
 import { useSimulation } from '../../context/SimulationContext';
 
+import useAuth from '../../hooks/useAuth';
+
 export default function Navbar({ onToggleNotifications }) {
-  const { currentUser, logout, notifications } = useSimulation();
+  const { user, logout: apiLogout } = useAuth();
+  const { notifications } = useSimulation();
   const [isOpen, setIsOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
+  const currentUser = user;
+
   const handleLogout = () => {
-    logout();
+    apiLogout();
     setProfileDropdownOpen(false);
     navigate('/');
   };

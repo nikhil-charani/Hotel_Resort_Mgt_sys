@@ -6,12 +6,17 @@ import FloatingRoleSwitcher from '../components/layout/FloatingRoleSwitcher';
 import { useSimulation } from '../context/SimulationContext';
 import { Menu, Bell, User, LogOut, ChevronRight, Home } from 'lucide-react';
 
+import useAuth from '../hooks/useAuth';
+
 export default function DashboardLayout() {
-  const { currentUser, logout, notifications } = useSimulation();
+  const { user, logout: apiLogout } = useAuth();
+  const { notifications } = useSimulation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const location = useLocation();
+
+  const currentUser = user;
 
   // If not logged in, redirect to login page
   if (!currentUser) {
@@ -22,12 +27,13 @@ export default function DashboardLayout() {
   const pathSegments = location.pathname.split('/').filter(Boolean);
   const requestedRole = pathSegments[1]; // path is /dashboard/:role
 
-  if (requestedRole && requestedRole !== currentUser.role) {
+  // Support shared profile route under /dashboard/profile
+  if (requestedRole && requestedRole !== 'profile' && requestedRole !== currentUser.role) {
     return <Navigate to={`/dashboard/${currentUser.role}`} replace />;
   }
 
   const handleLogout = () => {
-    logout();
+    apiLogout();
     setProfileDropdownOpen(false);
   };
 
@@ -116,7 +122,7 @@ export default function DashboardLayout() {
                   </div>
 
                   <Link
-                    to={`/dashboard/customer/profile`}
+                    to={`/dashboard/profile`}
                     onClick={() => setProfileDropdownOpen(false)}
                     className="flex items-center space-x-2 px-4 py-2.5 text-xs text-slate-200 hover:bg-white/10 transition-colors"
                   >

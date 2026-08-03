@@ -1,6 +1,9 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { SimulationProvider } from './context/SimulationContext';
+import { AuthProvider } from './context/AuthContext';
+import useAuth from './hooks/useAuth';
+import ProtectedRoute from './components/layout/ProtectedRoute';
 
 // Layouts
 import PublicLayout from './layouts/PublicLayout';
@@ -20,11 +23,13 @@ import ContactUs from './pages/public/ContactUs';
 import FAQ from './pages/public/FAQ';
 
 // Auth Pages
+import RoleSelection from './pages/auth/RoleSelection';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import ForgotPassword from './pages/auth/ForgotPassword';
+import ResetPassword from './pages/auth/ResetPassword';
 
-// Customer Pages
+// Customer/Guest Pages
 import CustomerDashboard from './pages/customer/Dashboard';
 import CustomerProfile from './pages/customer/Profile';
 import CustomerBookRoom from './pages/customer/BookRoom';
@@ -48,78 +53,252 @@ import HousekeepingPortal from './pages/housekeeping/HousekeepingPortal';
 import RestaurantPortal from './pages/restaurant/RestaurantPortal';
 import MaintenancePortal from './pages/maintenance/MaintenancePortal';
 
+// Helper component to redirect /dashboard to correct role dashboard
+function DashboardIndexRedirect() {
+  const { role } = useAuth();
+  if (!role) return <Navigate to="/login" replace />;
+  return <Navigate to={role} replace />;
+}
+
 export default function App() {
   return (
-    <SimulationProvider>
-      <Router>
-        <Routes>
-          {/* Public Website Routes */}
-          <Route element={<PublicLayout />}>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/home" element={<Home />} />
-            <Route path="/about" element={<AboutUs />} />
-            <Route path="/rooms" element={<Rooms />} />
-            <Route path="/rooms/:id" element={<RoomDetails />} />
-            <Route path="/restaurant" element={<Restaurant />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/facilities" element={<Facilities />} />
-            <Route path="/offers" element={<Offers />} />
-            <Route path="/contact" element={<ContactUs />} />
-            <Route path="/faq" element={<FAQ />} />
-            
-            {/* Auth Screens */}
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-          </Route>
+    <AuthProvider>
+      <SimulationProvider>
+        <Router>
+          <Routes>
+            {/* Public Website Routes */}
+            <Route element={<PublicLayout />}>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/home" element={<Home />} />
+              <Route path="/about" element={<AboutUs />} />
+              <Route path="/rooms" element={<Rooms />} />
+              <Route path="/rooms/:id" element={<RoomDetails />} />
+              <Route path="/restaurant" element={<Restaurant />} />
+              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/facilities" element={<Facilities />} />
+              <Route path="/offers" element={<Offers />} />
+              <Route path="/contact" element={<ContactUs />} />
+              <Route path="/faq" element={<FAQ />} />
+              
+              {/* Auth Screens */}
+              <Route path="/login" element={<RoleSelection />} />
+              <Route path="/login/:role" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
+            </Route>
 
-          {/* Secure Intranet & Guest Portal Dashboards */}
-          <Route path="/dashboard" element={<DashboardLayout />}>
-            {/* Default redirect if base path is loaded */}
-            <Route index element={<Navigate to="customer" replace />} />
-            
-            {/* Customer Portal */}
-            <Route path="customer" element={<CustomerDashboard />} />
-            <Route path="customer/profile" element={<CustomerProfile />} />
-            <Route path="customer/book" element={<CustomerBookRoom />} />
-            <Route path="customer/bookings" element={<CustomerBookingHistory />} />
-            <Route path="customer/payments" element={<CustomerPaymentHistory />} />
-            <Route path="customer/reviews" element={<CustomerReviews />} />
+            {/* Secure Intranet & Guest Portal Dashboards */}
+            <Route 
+              path="/dashboard" 
+              element={
+                <ProtectedRoute>
+                  <DashboardLayout />
+                </ProtectedRoute>
+              }
+            >
+              {/* Dynamic redirect based on user role */}
+              <Route index element={<DashboardIndexRedirect />} />
+              
+              {/* Shared Profile Page (any authenticated user can access) */}
+              <Route path="profile" element={<CustomerProfile />} />
 
-            {/* Admin Portal */}
-            <Route path="admin" element={<AdminDashboard />} />
-            <Route path="admin/users" element={<AdminUserManagement />} />
-            <Route path="admin/rooms" element={<AdminRoomManagement />} />
-            <Route path="admin/bookings" element={<AdminBookingManagement />} />
-            <Route path="admin/employees" element={<AdminEmployeeManagement />} />
-            <Route path="admin/reports" element={<AdminReports />} />
-            <Route path="admin/settings" element={<AdminSettings />} />
+              {/* Guest Portal */}
+              <Route 
+                path="guest" 
+                element={
+                  <ProtectedRoute allowedRoles={['guest']}>
+                    <CustomerDashboard />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="guest/book" 
+                element={
+                  <ProtectedRoute allowedRoles={['guest']}>
+                    <CustomerBookRoom />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="guest/bookings" 
+                element={
+                  <ProtectedRoute allowedRoles={['guest']}>
+                    <CustomerBookingHistory />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="guest/payments" 
+                element={
+                  <ProtectedRoute allowedRoles={['guest']}>
+                    <CustomerPaymentHistory />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="guest/reviews" 
+                element={
+                  <ProtectedRoute allowedRoles={['guest']}>
+                    <CustomerReviews />
+                  </ProtectedRoute>
+                } 
+              />
 
-            {/* Manager Portal */}
-            <Route path="manager" element={<ManagerPortal />} />
-            <Route path="manager/:subpage" element={<ManagerPortal />} />
+              {/* Admin Portal */}
+              <Route 
+                path="admin" 
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <AdminDashboard />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="admin/users" 
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <AdminUserManagement />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="admin/rooms" 
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <AdminRoomManagement />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="admin/bookings" 
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <AdminBookingManagement />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="admin/employees" 
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <AdminEmployeeManagement />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="admin/reports" 
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <AdminReports />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="admin/settings" 
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <AdminSettings />
+                  </ProtectedRoute>
+                } 
+              />
 
-            {/* Receptionist Portal */}
-            <Route path="receptionist" element={<ReceptionistPortal />} />
-            <Route path="receptionist/:subpage" element={<ReceptionistPortal />} />
+              {/* Manager Portal */}
+              <Route 
+                path="manager" 
+                element={
+                  <ProtectedRoute allowedRoles={['manager']}>
+                    <ManagerPortal />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="manager/:subpage" 
+                element={
+                  <ProtectedRoute allowedRoles={['manager']}>
+                    <ManagerPortal />
+                  </ProtectedRoute>
+                } 
+              />
 
-            {/* Housekeeping Portal */}
-            <Route path="housekeeping" element={<HousekeepingPortal />} />
-            <Route path="housekeeping/:subpage" element={<HousekeepingPortal />} />
+              {/* Receptionist Portal */}
+              <Route 
+                path="receptionist" 
+                element={
+                  <ProtectedRoute allowedRoles={['receptionist']}>
+                    <ReceptionistPortal />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="receptionist/:subpage" 
+                element={
+                  <ProtectedRoute allowedRoles={['receptionist']}>
+                    <ReceptionistPortal />
+                  </ProtectedRoute>
+                } 
+              />
 
-            {/* Restaurant Portal */}
-            <Route path="restaurant" element={<RestaurantPortal />} />
-            <Route path="restaurant/:subpage" element={<RestaurantPortal />} />
+              {/* Housekeeping Portal */}
+              <Route 
+                path="housekeeping" 
+                element={
+                  <ProtectedRoute allowedRoles={['housekeeping']}>
+                    <HousekeepingPortal />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="housekeeping/:subpage" 
+                element={
+                  <ProtectedRoute allowedRoles={['housekeeping']}>
+                    <HousekeepingPortal />
+                  </ProtectedRoute>
+                } 
+              />
 
-            {/* Maintenance Portal */}
-            <Route path="maintenance" element={<MaintenancePortal />} />
-            <Route path="maintenance/:subpage" element={<MaintenancePortal />} />
-          </Route>
+              {/* Restaurant Portal */}
+              <Route 
+                path="restaurant" 
+                element={
+                  <ProtectedRoute allowedRoles={['restaurant']}>
+                    <RestaurantPortal />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="restaurant/:subpage" 
+                element={
+                  <ProtectedRoute allowedRoles={['restaurant']}>
+                    <RestaurantPortal />
+                  </ProtectedRoute>
+                } 
+              />
 
-          {/* Fallback route */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Router>
-    </SimulationProvider>
+              {/* Maintenance Portal */}
+              <Route 
+                path="maintenance" 
+                element={
+                  <ProtectedRoute allowedRoles={['maintenance']}>
+                    <MaintenancePortal />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="maintenance/:subpage" 
+                element={
+                  <ProtectedRoute allowedRoles={['maintenance']}>
+                    <MaintenancePortal />
+                  </ProtectedRoute>
+                } 
+              />
+            </Route>
+
+            {/* Fallback route */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Router>
+      </SimulationProvider>
+    </AuthProvider>
   );
 }

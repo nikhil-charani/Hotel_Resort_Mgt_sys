@@ -1,0 +1,101 @@
+[
+  {
+    "uid": "seed-admin-001",
+    "fullName": "Admin Manager",
+    "email": "admin@grandsierraresort.com",
+    "phone": "+1 (555) 019-2834",
+    "role": "admin",
+    "passwordHash": "$2a$10$geXttxFsXuhKsmpAN68youwud8UogViL92JPj8wu9Rxf.YPpDJVr6",
+    "isActive": true,
+    "createdAt": "2026-08-03T07:03:37.871Z",
+    "updatedAt": "2026-08-03T07:03:37.871Z"
+  },
+  {
+    "uid": "seed-manager-002",
+    "fullName": "Arthur Pendragon",
+    "email": "manager@grandsierraresort.com",
+    "phone": "+1 (555) 017-4829",
+    "role": "manager",
+    "passwordHash": "$2a$10$geXttxFsXuhKsmpAN68youwud8UogViL92JPj8wu9Rxf.YPpDJVr6",
+    "isActive": true,
+    "createdAt": "2026-08-03T07:03:37.876Z",
+    "updatedAt": "2026-08-03T07:03:37.876Z"
+  },
+  {
+    "uid": "seed-receptionist-003",
+    "fullName": "Emily Watson",
+    "email": "receptionist@grandsierraresort.com",
+    "phone": "+1 (555) 016-1192",
+    "role": "receptionist",
+    "passwordHash": "$2a$10$geXttxFsXuhKsmpAN68youwud8UogViL92JPj8wu9Rxf.YPpDJVr6",
+    "isActive": true,
+    "createdAt": "2026-08-03T07:03:37.882Z",
+    "updatedAt": "2026-08-03T07:03:37.882Z"
+  },
+  {
+    "uid": "seed-housekeeping-004",
+    "fullName": "Maria Gomez",
+    "email": "housekeeping@grandsierraresort.com",
+    "phone": "+1 (555) 014-9928",
+    "role": "housekeeping",
+    "passwordHash": "$2a$10$geXttxFsXuhKsmpAN68youwud8UogViL92JPj8wu9Rxf.YPpDJVr6",
+    "isActive": true,
+    "createdAt": "2026-08-03T07:03:37.887Z",
+    "updatedAt": "2026-08-03T07:03:37.887Z"
+  },
+  {
+    "uid": "seed-restaurant-005",
+    "fullName": "Chef Francois",
+    "email": "chef@grandsierraresort.com",
+    "phone": "+1 (555) 013-4422",
+    "role": "restaurant",
+    "passwordHash": "$2a$10$geXttxFsXuhKsmpAN68youwud8UogViL92JPj8wu9Rxf.YPpDJVr6",
+    "isActive": true,
+    "createdAt": "2026-08-03T07:03:37.891Z",
+    "updatedAt": "2026-08-03T07:03:37.891Z"
+  },
+  {
+    "uid": "seed-maintenance-006",
+    "fullName": "David Miller",
+    "email": "engineering@grandsierraresort.com",
+    "phone": "+1 (555) 012-7733",
+    "role": "maintenance",
+    "passwordHash": "$2a$10$geXttxFsXuhKsmpAN68youwud8UogViL92JPj8wu9Rxf.YPpDJVr6",
+    "isActive": true,
+    "createdAt": "2026-08-03T07:03:37.896Z",
+    "updatedAt": "2026-08-03T07:03:37.896Z"
+  },
+  {
+    "uid": "seed-guest-007",
+    "fullName": "John Doe",
+    "email": "john@example.com",
+    "phone": "+1 (555) 301-4455",
+    "role": "guest",
+    "passwordHash": "$2a$10$geXttxFsXuhKsmpAN68youwud8UogViL92JPj8wu9Rxf.YPpDJVr6",
+    "isActive": true,
+    "createdAt": "2026-08-03T07:03:37.900Z",
+    "updatedAt": "2026-08-03T07:03:37.900Z"
+  },
+  {
+    "uid": "seed-guest-008",
+    "fullName": "Guest Account",
+    "email": "guest@grandsierraresort.com",
+    "phone": "+1 (555) 201-8899",
+    "role": "guest",
+    "passwordHash": "$2a$10$geXttxFsXuhKsmpAN68youwud8UogViL92JPj8wu9Rxf.YPpDJVr6",
+    "isActive": true,
+    "createdAt": "2026-08-03T07:03:37.904Z",
+    "updatedAt": "2026-08-03T07:03:37.904Z"
+  },
+  {
+    "uid": "39d0a913-3784-43b5-8486-171a24c414b2",
+    "fullName": "Vasumathi",
+    "email": "vasumathi377@gmail.com",
+    "phone": "9390156241",
+    "passwordHash": "$2a$10$06/FuDnzsLAAWhp9fjpkfuOIF/EzbUdXvE7Z/Hy0tq2teGH5aF1bW",
+    "role": "guest",
+    "isActive": true,
+    "createdAt": "2026-08-03T07:48:17.846Z",
+    "updatedAt": "2026-08-03T07:48:17.846Z"
+  }
+]
